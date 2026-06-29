@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PGPM Term I · IIM Trichy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0e17;color:#e8e6f0;font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+
+.header{background:#1a1927;border-bottom:1px solid #2e2b45;padding:16px 16px 0;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7c5cfc,#f7567c);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.header-title h1{font-size:14px;font-weight:700;color:#fff}
+.header-title p{font-size:11px;color:#7f7c95;margin-top:2px}
+.sec-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.sec-tabs::-webkit-scrollbar{display:none}
+.sec-tab{padding:8px 16px;border:none;border-radius:8px 8px 0 0;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:#7f7c95;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.sec-tab.active{color:#fff;background:#211f32;border-bottom-color:#7c5cfc}
+
+.main{padding:16px;max-width:700px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.venue-tag{background:#211f32;border:1px solid #2e2b45;border-radius:8px;padding:6px 12px;font-size:12px;color:#7f7c95}
+.venue-tag b{color:#06d6a0}
+.view-toggle{display:flex;gap:3px;background:#211f32;border:1px solid #2e2b45;border-radius:10px;padding:3px}
+.vbtn{padding:6px 14px;border:none;border-radius:7px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:#7f7c95;transition:all .2s}
+.vbtn.active{background:#7c5cfc;color:#fff}
+
+.day-nav{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.arr{width:32px;height:32px;border-radius:8px;background:#211f32;border:1px solid #2e2b45;color:#7f7c95;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.arr:hover{border-color:#7c5cfc;color:#fff}
+.day-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.day-scroll::-webkit-scrollbar{display:none}
+.dbtn{padding:6px 12px;border:1px solid #2e2b45;border-radius:8px;background:#211f32;color:#7f7c95;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s;text-align:center}
+.dbtn .dname{display:block;font-size:9px;color:#7f7c95;margin-bottom:1px}
+.dbtn.active{background:#7c5cfc;border-color:#7c5cfc;color:#fff}
+.dbtn.active .dname{color:rgba(255,255,255,.7)}
+
+.date-hdr{background:#211f32;border:1px solid #2e2b45;border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.date-hdr .dday{font-size:16px;font-weight:800;color:#fff}
+.date-hdr .ddate{font-size:12px;color:#7f7c95;margin-left:auto}
+.special-badge{background:#f7567c;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-left:auto}
+
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{border-radius:12px;padding:14px;border:1px solid #2e2b45;display:flex;gap:12px}
+.card-time{flex-shrink:0;width:52px}
+.card-time .t1{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7f7c95;font-weight:500}
+.card-dot{width:8px;height:8px;border-radius:50%;margin:5px auto 0}
+.card-body{flex:1;min-width:0}
+.card-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.card-code{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7f7c95;margin-bottom:8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;border:1px solid}
+
+.empty{text-align:center;padding:50px 20px;color:#7f7c95}
+.empty .ei{font-size:36px;margin-bottom:8px}
+.empty p{font-size:13px}
+
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:#7f7c95}
+.leg-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+
+.weekly-wrap{overflow-x:auto}
+.wtable{width:100%;border-collapse:collapse;min-width:520px}
+.wtable th{background:#211f32;padding:8px 6px;font-size:10px;font-weight:700;color:#7f7c95;border:1px solid #2e2b45;text-align:center}
+.wtable td{border:1px solid #2e2b45;padding:5px;vertical-align:top;background:#1a1927;min-width:70px}
+.wtable .dlabel{font-size:10px;font-weight:700;color:#e8e6f0;background:#211f32;text-align:center}
+.gpill{border-radius:5px;padding:3px 6px;font-size:9px;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent}
+.gpill.special{background:rgba(247,86,124,.2);color:#f7567c;border-color:rgba(247,86,124,.3)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">IIM</div>
+    <div class="header-title">
+      <h1>PGPM Term I · 2026–2028 Batch</h1>
+      <p>Indian Institute of Management Tiruchirappalli</p>
+    </div>
+  </div>
+  <div class="sec-tabs" id="secTabs"></div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div class="venue-tag">📍 Venue: <b id="venueText">–</b></div>
+    <div class="view-toggle">
+      <button class="vbtn active" id="vbtnDaily" onclick="setView('daily')">📅 Daily</button>
+      <button class="vbtn" id="vbtnWeekly" onclick="setView('weekly')">📆 Weekly</button>
+    </div>
+  </div>
+
+  <div id="dailyView">
+    <div class="day-nav">
+      <button class="arr" onclick="shiftDay(-1)">‹</button>
+      <div class="day-scroll" id="dayScroll"></div>
+      <button class="arr" onclick="shiftDay(1)">›</button>
+    </div>
+    <div id="dayContent"></div>
+  </div>
+
+  <div id="weeklyView" style="display:none">
+    <div class="legend" id="legend"></div>
+    <div class="weekly-wrap"><table class="wtable" id="wtable"></table></div>
+  </div>
+</div>
+
+<script>
+// ── COLOURS ──────────────────────────────────────────────────────
+const SEC = {
+  A:{venue:'CR 003',color:'#7c5cfc'},
+  B:{venue:'CR 004',color:'#f7567c'},
+  C:{venue:'CR 102',color:'#ffd166'},
+  D:{venue:'CR 103',color:'#06d6a0'},
+  E:{venue:'CR 113',color:'#118ab2'},
+  F:{venue:'CR 114',color:'#ef8c4e'}
+};
+const CNAME = {BS:'Business Statistics',FRA:'Financial Reporting & Analysis',ME:'Managerial Economics',MC:'Managerial Communication','MM-I':'Marketing Management I',MIOB:'Micro Organisational Behaviour'};
+const CCOL = {
+  BS:  {bg:'rgba(124,92,252,.15)',br:'rgba(124,92,252,.4)',ac:'#7c5cfc'},
+  FRA: {bg:'rgba(247,86,124,.15)',br:'rgba(247,86,124,.4)',ac:'#f7567c'},
+  ME:  {bg:'rgba(255,209,102,.15)',br:'rgba(255,209,102,.4)',ac:'#ffd166'},
+  MC:  {bg:'rgba(6,214,160,.15)',br:'rgba(6,214,160,.4)',ac:'#06d6a0'},
+  'MM-I':{bg:'rgba(17,138,178,.15)',br:'rgba(17,138,178,.4)',ac:'#118ab2'},
+  MIOB:{bg:'rgba(239,140,78,.15)',br:'rgba(239,140,78,.4)',ac:'#ef8c4e'}
+};
+const FACULTY = {
+  'BS[VCT]':'Prof. Vinu C T','BS[SUSH]':'Prof. Shubhendu Singh',
+  'BS[MMS]':'Prof. Middela M. Siddartha','BS[SMG]':'Prof. Srikrishna M. Govindaluri',
+  'FRA[NG]':'Prof. Naresh G','FRA[SMA]':'Prof. Suhas M Avabruth','FRA[DM]':'Prof. Dharani M',
+  'ME[VM]':'Prof. Varun Mahajan','ME[VB]':'Prof. Vasavi Bhatt','ME[MS]':'Prof. Madhuri Saripalle',
+  'MC[RRB]':'Prof. Rashmi Ranjan Behera','MC[SS]':'Prof. Shameem','MC[TS]':'Prof. Tulika Sharma',
+  'MM-I[AS]':'Prof. Anirban Som','MM-I[AJS]':'Prof. Ajitha S','MM-I[RPS]':'Prof. Ramendra Pratap Singh',
+  'MM-I[PKT]':'Prof. Perannagari Krishna Teja','MM-I[SMS]':'Prof. Satish S Maheswarappa',
+  'MIOB[PN]':'Prof. Papri Nath','MIOB[VV]':'Prof. Vijaya V','MIOB[AKT]':'Prof. Abhishek Kumar Totawar'
+};
+const TIMES=['08:30–10:00','10:30–12:00','12:15–13:45','14:45–16:15','16:30–18:00','18:15–19:45'];
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DAYSFULL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SPECIALS=['Mid-Term','End-Term','AOL WORKSHOP','Independence Day','DAKSHA'];
+const SPEC_ICONS={'Mid-Term':'📋','End-Term':'📝','AOL WORKSHOP':'🧘','Independence Day':'🇮🇳','DAKSHA':'🎓'};
+
+// ── SCHEDULE DATA ────────────────────────────────────────────────
+// Each entry: [dateStr "DD-MM-YYYY", section, [slot0..slot5]]
+// null = no class that slot
+const SCHED = [
+  ['29-06-2026','A',[null,'FRA[NG]','ME[VM]',null,null,null]],
+  ['29-06-2026','B',['BS[SUSH]','ME[VM]','FRA[NG]',null,null,null]],
+  ['29-06-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['29-06-2026','D',[null,'MC[SS]','ME[MS]',null,null,null]],
+  ['29-06-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['29-06-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['30-06-2026','A',[null,'BS[VCT]','MIOB[PN]',null,null,null]],
+  ['30-06-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['30-06-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['30-06-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]','ME[MS]',null,null]],
+  ['30-06-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['30-06-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['01-07-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['01-07-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['01-07-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['01-07-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['01-07-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['01-07-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['02-07-2026','A',[null,null,'BS[VCT]','MIOB[PN]',null,null]],
+  ['02-07-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['02-07-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['02-07-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['02-07-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['02-07-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['03-07-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['03-07-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['03-07-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['03-07-2026','D',[null,null,'FRA[SMA]',null,null,null]],
+  ['03-07-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['03-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['04-07-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['05-07-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['06-07-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['06-07-2026','B',[null,'ME[VM]','FRA[NG]',null,null,null]],
+  ['06-07-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['06-07-2026','E',['BS[SMG]','MIOB[AKT]',null,null,null,null]],
+  ['06-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['07-07-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['07-07-2026','B',['BS[SUSH]','MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['07-07-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['07-07-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['07-07-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['07-07-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['08-07-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['08-07-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['08-07-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['08-07-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['08-07-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['08-07-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['09-07-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['09-07-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['09-07-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['09-07-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['09-07-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['09-07-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['10-07-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['10-07-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['10-07-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['10-07-2026','D',['MC[SS]','ME[MS]','FRA[SMA]',null,null,null]],
+  ['10-07-2026','E',[null,'MC[SS]','BS[SMG]',null,null,null]],
+  ['10-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['11-07-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['11-07-2026','E',[null,'BS[SMG]',null,null,null,null]],
+  ['13-07-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['13-07-2026','B',['BS[SUSH]','ME[VM]','FRA[NG]',null,null,null]],
+  ['13-07-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['13-07-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['13-07-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['13-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['14-07-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['14-07-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['14-07-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['14-07-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['14-07-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['14-07-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['15-07-2026','A',[null,'FRA[NG]','MC[RRB]','MM-I[AS]',null,null]],
+  ['15-07-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['15-07-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['15-07-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['15-07-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['15-07-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['16-07-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['16-07-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['16-07-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['16-07-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['16-07-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['16-07-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['17-07-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['17-07-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['17-07-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['17-07-2026','D',[null,'ME[MS]','FRA[SMA]',null,null,null]],
+  ['17-07-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['17-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['18-07-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['20-07-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['20-07-2026','B',['BS[SUSH]','ME[VM]','FRA[NG]',null,null,null]],
+  ['20-07-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['20-07-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['20-07-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['20-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['21-07-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['21-07-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['21-07-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['21-07-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['21-07-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['21-07-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['22-07-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['22-07-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['22-07-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['22-07-2026','D',[null,'FRA[SMA]',null,null,null,null]],
+  ['22-07-2026','E',[null,null,'MIOB[AKT]',null,null,null]],
+  ['22-07-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['23-07-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['23-07-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['23-07-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['23-07-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['23-07-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['23-07-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['24-07-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['24-07-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['24-07-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['24-07-2026','D',[null,'ME[MS]','FRA[SMA]',null,null,null]],
+  ['24-07-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['24-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['25-07-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['27-07-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['27-07-2026','B',['BS[SUSH]','ME[VM]','FRA[NG]',null,null,null]],
+  ['27-07-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['27-07-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['27-07-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['27-07-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['28-07-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['28-07-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['28-07-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['28-07-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['28-07-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['28-07-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['29-07-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['29-07-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['29-07-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['29-07-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['29-07-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['29-07-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['30-07-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['30-07-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['30-07-2026','C',[null,'BS[MMS]',null,null,null,null]],
+  ['30-07-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['30-07-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['30-07-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['31-07-2026','A',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['31-07-2026','B',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['31-07-2026','C',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['31-07-2026','D',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['31-07-2026','E',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['31-07-2026','F',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['01-08-2026','A',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['01-08-2026','B',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['01-08-2026','C',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['01-08-2026','D',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['01-08-2026','E',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['01-08-2026','F',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['02-08-2026','A',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['02-08-2026','B',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['02-08-2026','C',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['02-08-2026','D',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['02-08-2026','E',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['02-08-2026','F',['Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term','Mid-Term']],
+  ['03-08-2026','A',[null,null,'FRA[NG]',null,null,null]],
+  ['03-08-2026','B',['BS[SUSH]',null,'FRA[NG]',null,null,null]],
+  ['03-08-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['03-08-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['03-08-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['03-08-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['04-08-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['04-08-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['04-08-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['04-08-2026','D',[null,'BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['04-08-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['04-08-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['05-08-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['05-08-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['05-08-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['05-08-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['05-08-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['05-08-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['06-08-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['06-08-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['06-08-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['06-08-2026','D',['BS[MMS]',null,'MM-I[PKT]',null,null,null]],
+  ['06-08-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['06-08-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['07-08-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['07-08-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['07-08-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['07-08-2026','D',[null,null,'FRA[SMA]',null,null,null]],
+  ['07-08-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['07-08-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['10-08-2026','A',[null,null,null,'ME[VM]',null,null]],
+  ['10-08-2026','B',['BS[SUSH]','ME[VM]',null,null,null,null]],
+  ['10-08-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['10-08-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['10-08-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['10-08-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['11-08-2026','A',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['11-08-2026','B',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['11-08-2026','C',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['11-08-2026','D',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['11-08-2026','E',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['11-08-2026','F',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['12-08-2026','A',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['12-08-2026','B',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['12-08-2026','C',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['12-08-2026','D',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['12-08-2026','E',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['12-08-2026','F',['AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP','AOL WORKSHOP']],
+  ['13-08-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['13-08-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['13-08-2026','C',['ME[VM]',null,'MC[RRB]',null,null,null]],
+  ['13-08-2026','D',[null,'MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['13-08-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['13-08-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['14-08-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['14-08-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['14-08-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['14-08-2026','D',[null,'ME[MS]','FRA[SMA]',null,null,null]],
+  ['14-08-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['14-08-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['15-08-2026','A',['Independence Day','Independence Day','Independence Day','Independence Day','Independence Day','Independence Day']],
+  ['15-08-2026','B',['Independence Day','Independence Day','Independence Day','Independence Day','Independence Day','Independence Day']],
+  ['15-08-2026','C',['Independence Day','Independence Day','Independence Day','Independence Day','Independence Day','Independence Day']],
+  ['15-08-2026','D',['Independence Day','Independence Day','Independence Day','Independence Day','Independence Day','Independence Day']],
+  ['15-08-2026','E',['Independence Day','Independence Day','Independence Day','Independence Day','Independence Day','Independence Day']],
+  ['15-08-2026','F',['Independence Day','Independence Day','Independence Day','Independence Day','Independence Day','Independence Day']],
+  ['17-08-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['17-08-2026','B',['BS[SUSH]','ME[VM]','FRA[NG]',null,null,null]],
+  ['17-08-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['17-08-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['17-08-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['17-08-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['18-08-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['18-08-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['18-08-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['18-08-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['18-08-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['18-08-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['19-08-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['19-08-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['19-08-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['19-08-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['19-08-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['19-08-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['20-08-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['20-08-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['20-08-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['20-08-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['20-08-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['20-08-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['21-08-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['21-08-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['21-08-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['21-08-2026','D',[null,'ME[MS]','FRA[SMA]',null,null,null]],
+  ['22-08-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['24-08-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['24-08-2026','B',['BS[SUSH]','ME[VM]','FRA[NG]',null,null,null]],
+  ['24-08-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['24-08-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['24-08-2026','E',[null,'MIOB[AKT]','MC[SS]',null,null,null]],
+  ['25-08-2026','A',[null,null,'MIOB[PN]','MM-I[AS]',null,null]],
+  ['25-08-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['25-08-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['25-08-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['25-08-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['25-08-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['26-08-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['26-08-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['26-08-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['26-08-2026','D',[null,'FRA[SMA]',null,null,null,null]],
+  ['26-08-2026','E',[null,null,'MIOB[AKT]',null,null,null]],
+  ['26-08-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['27-08-2026','A',[null,'MM-I[AS]',null,'MIOB[PN]',null,null]],
+  ['27-08-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['27-08-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['27-08-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['27-08-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['27-08-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['28-08-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['28-08-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['28-08-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['28-08-2026','D',[null,'ME[MS]','FRA[SMA]',null,null,null]],
+  ['28-08-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['28-08-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['29-08-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['31-08-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['31-08-2026','B',['BS[SUSH]','ME[VM]','FRA[NG]',null,null,null]],
+  ['31-08-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['31-08-2026','D',[null,'MC[SS]',null,null,null,null]],
+  ['31-08-2026','E',['BS[SMG]','MIOB[AKT]','MC[SS]',null,null,null]],
+  ['31-08-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['01-09-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['01-09-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['01-09-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['01-09-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['01-09-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['01-09-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['02-09-2026','A',[null,'FRA[NG]','MC[RRB]','BS[VCT]',null,null]],
+  ['02-09-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['02-09-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['02-09-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['02-09-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['02-09-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['03-09-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['03-09-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['03-09-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['03-09-2026','D',['BS[MMS]','MIOB[VV]','MM-I[PKT]',null,null,null]],
+  ['03-09-2026','E',['ME[VB]','MM-I[SMS]','FRA[DM]',null,null,null]],
+  ['03-09-2026','F',['MM-I[SMS]','FRA[DM]',null,null,null,null]],
+  ['04-09-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['04-09-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['04-09-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['04-09-2026','D',[null,'ME[MS]','FRA[SMA]',null,null,null]],
+  ['04-09-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['04-09-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['05-09-2026','D',[null,'ME[MS]',null,null,null,null]],
+  ['07-09-2026','A',[null,null,'FRA[NG]','ME[VM]',null,null]],
+  ['07-09-2026','B',[null,'ME[VM]','FRA[NG]',null,null,null]],
+  ['07-09-2026','C',[null,'MM-I[RPS]','MIOB[PN]',null,null,null]],
+  ['07-09-2026','E',['BS[SMG]','MIOB[AKT]',null,null,null,null]],
+  ['07-09-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['08-09-2026','A',[null,'BS[VCT]','MIOB[PN]','MM-I[AS]',null,null]],
+  ['08-09-2026','B',[null,'MM-I[AJS]','MIOB[PN]',null,null,null]],
+  ['08-09-2026','C',['BS[MMS]','MC[RRB]','ME[VM]',null,null,null]],
+  ['08-09-2026','D',['MIOB[VV]','BS[MMS]','MM-I[PKT]',null,null,null]],
+  ['08-09-2026','E',['MM-I[SMS]','FRA[DM]','ME[VB]',null,null,null]],
+  ['08-09-2026','F',['ME[VB]','MM-I[SMS]',null,null,null,null]],
+  ['09-09-2026','A',[null,'FRA[NG]','MC[RRB]',null,null,null]],
+  ['09-09-2026','B',['MC[RRB]','FRA[NG]','BS[SUSH]',null,null,null]],
+  ['09-09-2026','C',['MM-I[RPS]','MIOB[PN]','FRA[SMA]',null,null,null]],
+  ['09-09-2026','D',[null,'FRA[SMA]','MC[SS]',null,null,null]],
+  ['09-09-2026','E',[null,'MC[SS]','MIOB[AKT]',null,null,null]],
+  ['09-09-2026','F',[null,'MIOB[AKT]',null,null,null,null]],
+  ['10-09-2026','A',[null,'MM-I[AS]','BS[VCT]','MIOB[PN]',null,null]],
+  ['10-09-2026','B',[null,'MIOB[PN]','MM-I[AJS]',null,null,null]],
+  ['10-09-2026','C',['ME[VM]','BS[MMS]','MC[RRB]',null,null,null]],
+  ['10-09-2026','D',['BS[MMS]','MIOB[VV]',null,null,null,null]],
+  ['10-09-2026','E',[null,'MM-I[SMS]',null,null,null,null]],
+  ['10-09-2026','F',['MM-I[SMS]',null,null,null,null,null]],
+  ['11-09-2026','A',[null,null,'ME[VM]','MC[RRB]',null,null]],
+  ['11-09-2026','B',[null,'MC[RRB]','ME[VM]',null,null,null]],
+  ['11-09-2026','C',[null,'FRA[SMA]',null,null,null,null]],
+  ['11-09-2026','D',[null,'ME[MS]','FRA[SMA]',null,null,null]],
+  ['11-09-2026','E',[null,null,'BS[SMG]',null,null,null]],
+  ['11-09-2026','F',[null,'BS[SMG]',null,null,null,null]],
+  ['12-09-2026','A',['DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA']],
+  ['12-09-2026','B',['DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA']],
+  ['12-09-2026','C',['DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA']],
+  ['12-09-2026','D',['DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA']],
+  ['12-09-2026','E',['DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA']],
+  ['12-09-2026','F',['DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA','DAKSHA']],
+  ['14-09-2026','A',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['14-09-2026','B',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['14-09-2026','C',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['14-09-2026','D',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['14-09-2026','E',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['14-09-2026','F',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['15-09-2026','A',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['15-09-2026','B',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['15-09-2026','C',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['15-09-2026','D',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['15-09-2026','E',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['15-09-2026','F',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['16-09-2026','A',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['16-09-2026','B',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['16-09-2026','C',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['16-09-2026','D',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['16-09-2026','E',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['16-09-2026','F',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['17-09-2026','A',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['17-09-2026','B',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['17-09-2026','C',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['17-09-2026','D',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['17-09-2026','E',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['17-09-2026','F',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['18-09-2026','A',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['18-09-2026','B',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['18-09-2026','C',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['18-09-2026','D',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['18-09-2026','E',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['18-09-2026','F',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['19-09-2026','A',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['19-09-2026','B',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['19-09-2026','C',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['19-09-2026','D',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['19-09-2026','E',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+  ['19-09-2026','F',['End-Term','End-Term','End-Term','End-Term','End-Term','End-Term']],
+];
+
+// ── BUILD LOOKUP ─────────────────────────────────────────────────
+// DB[dateStr][section] = slots[]
+const DB = {};
+// Also collect unique dates per section
+const SEC_DATES = {A:[],B:[],C:[],D:[],E:[],F:[]};
+
+SCHED.forEach(([ds, sec, slots]) => {
+  if (!DB[ds]) DB[ds] = {};
+  DB[ds][sec] = slots;
+});
+
+// Get all unique dates and sort them
+const ALL_DATES = [...new Set(SCHED.map(r=>r[0]))].sort((a,b)=>{
+  const pa=a.split('-'), pb=b.split('-');
+  return new Date(pa[2],pa[1]-1,pa[0]) - new Date(pb[2],pb[1]-1,pb[0]);
+});
+
+function parseDate(ds) {
+  const [d,m,y] = ds.split('-');
+  return new Date(y, m-1, d);
+}
+function formatDate(ds) {
+  const d = parseDate(ds);
+  return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+function getDayName(ds) {
+  return DAYS[parseDate(ds).getDay()];
+}
+function getDayFull(ds) {
+  return DAYSFULL[parseDate(ds).getDay()];
+}
+
+function getCK(slot) {
+  if (!slot) return null;
+  for (const k of Object.keys(CCOL)) {
+    if (slot.startsWith(k)) return k;
+  }
+  return null;
+}
+function isSpecial(slot) {
+  return slot && SPECIALS.some(s => slot.includes(s));
+}
+
+// ── STATE ────────────────────────────────────────────────────────
+let curSec = 'A';
+let curView = 'daily';
+let curDateIdx = 0;
+
+// ── INIT ─────────────────────────────────────────────────────────
+function init() {
+  // Build section tabs
+  const tabs = document.getElementById('secTabs');
+  Object.keys(SEC).forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'sec-tab' + (s === curSec ? ' active' : '');
+    b.textContent = 'Section ' + s;
+    b.onclick = () => pickSec(s);
+    tabs.appendChild(b);
+  });
+
+  // Build legend
+  const leg = document.getElementById('legend');
+  Object.entries(CCOL).forEach(([k, c]) => {
+    leg.innerHTML += `<div class="leg-item"><div class="leg-dot" style="background:${c.ac}"></div>${CNAME[k]||k}</div>`;
+  });
+
+  buildDayButtons();
+  render();
+}
+
+function pickSec(s) {
+  curSec = s;
+  document.querySelectorAll('.sec-tab').forEach((b,i)=>{
+    b.classList.toggle('active', Object.keys(SEC)[i]===s);
+  });
+  render();
+}
+
+function setView(v) {
+  curView = v;
+  document.getElementById('dailyView').style.display = v==='daily'?'':'none';
+  document.getElementById('weeklyView').style.display = v==='weekly'?'':'none';
+  document.getElementById('vbtnDaily').classList.toggle('active', v==='daily');
+  document.getElementById('vbtnWeekly').classList.toggle('active', v==='weekly');
+  render();
+}
+
+function shiftDay(d) {
+  curDateIdx = Math.max(0, Math.min(ALL_DATES.length-1, curDateIdx+d));
+  render();
+}
+
+function buildDayButtons() {
+  const sc = document.getElementById('dayScroll');
+  sc.innerHTML = '';
+  ALL_DATES.forEach((ds, i) => {
+    const d = parseDate(ds);
+    const b = document.createElement('button');
+    b.className = 'dbtn';
+    b.innerHTML = `<span class="dname">${DAYS[d.getDay()]}</span>${d.getDate()} ${d.toLocaleString('en',{month:'short'})}`;
+    b.onclick = () => { curDateIdx = i; render(); };
+    sc.appendChild(b);
+  });
+}
+
+function updateDayBtns() {
+  document.querySelectorAll('.dbtn').forEach((b,i)=>b.classList.toggle('active',i===curDateIdx));
+  const sc = document.getElementById('dayScroll');
+  const active = sc.children[curDateIdx];
+  if (active) active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+
+function render() {
+  document.getElementById('venueText').textContent = SEC[curSec].venue;
+  if (curView==='daily') { renderDaily(); updateDayBtns(); }
+  else renderWeekly();
+}
+
+function renderDaily() {
+  const ds = ALL_DATES[curDateIdx];
+  const slots = (DB[ds] && DB[ds][curSec]) || [null,null,null,null,null,null];
+  const specialVal = slots.find(s => s && isSpecial(s));
+  const ic = specialVal ? Object.keys(SPEC_ICONS).find(k=>specialVal.includes(k)) : null;
+
+  let html = `<div class="date-hdr">
+    <div class="dday">${getDayFull(ds)}</div>
+    <div class="ddate">${formatDate(ds)}</div>
+    ${specialVal ? `<div class="special-badge">${specialVal}</div>` : ''}
+  </div>`;
+
+  if (specialVal) {
+    html += `<div class="empty"><div class="ei">${SPEC_ICONS[ic]||'📅'}</div><p>${specialVal}</p></div>`;
+    document.getElementById('dayContent').innerHTML = html; return;
+  }
+
+  const classes = slots.map((s,i)=>({s,i})).filter(x=>x.s && !isSpecial(x.s));
+  if (!classes.length) {
+    html += `<div class="empty"><div class="ei">☀️</div><p>No classes scheduled</p></div>`;
+  } else {
+    html += '<div class="cards">';
+    classes.forEach(({s,i}) => {
+      const ck = getCK(s);
+      const c = ck ? CCOL[ck] : {bg:'#1a1927',br:'#2e2b45',ac:'#7f7c95'};
+      const name = ck ? CNAME[ck] : s;
+      const fac = FACULTY[s] || '';
+      const t = TIMES[i];
+      html += `<div class="card" style="background:${c.bg};border-color:${c.br}">
+        <div class="card-time">
+          <div class="t1">${t.split('–')[0]}</div>
+          <div class="t1" style="margin-top:2px">–${t.split('–')[1]||''}</div>
+          <div class="card-dot" style="background:${c.ac}"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${name}</div>
+          <div class="card-code">[${s}]</div>
+          <div class="pills">
+            ${fac?`<div class="pill" style="background:${c.bg};color:${c.ac};border-color:${c.br}">👨‍🏫 ${fac}</div>`:''}
+            <div class="pill" style="background:rgba(255,255,255,.05);color:#7f7c95;border-color:#2e2b45">📍 ${SEC[curSec].venue}</div>
+            <div class="pill" style="background:rgba(255,255,255,.05);color:#7f7c95;border-color:#2e2b45">🕐 ${t}</div>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+  document.getElementById('dayContent').innerHTML = html;
+}
+
+function renderWeekly() {
+  const slotLabels = ['8:30','10:30','12:15','14:45','16:30','18:15'];
+  let html = `<thead><tr><th>Date</th>${slotLabels.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>`;
+  ALL_DATES.forEach(ds => {
+    const slots = (DB[ds] && DB[ds][curSec]) || [];
+    const specVal = slots.find(s=>s&&isSpecial(s));
+    const dn = getDayName(ds);
+    const d = parseDate(ds);
+    const label = `${dn}<br>${d.getDate()}/${d.getMonth()+1}`;
+    html += `<tr><td class="dlabel">${label}</td>`;
+    for (let i=0;i<6;i++) {
+      const s = slots[i];
+      if (!s) { html+='<td></td>'; continue; }
+      if (isSpecial(s)) {
+        const short = s.replace(' WORKSHOP','').replace('Independence Day','🇮🇳');
+        html+=`<td><div class="gpill special">${short}</div></td>`;
+        continue;
+      }
+      const ck=getCK(s); const c=ck?CCOL[ck]:null;
+      const st=c?`background:${c.bg};color:${c.ac};border-color:${c.br}`:'background:rgba(255,255,255,.05);color:#7f7c95';
+      html+=`<td><div class="gpill" style="${st}" title="${FACULTY[s]||s}">${s.split('[')[0]}</div></td>`;
+    }
+    html+='</tr>';
+  });
+  html+='</tbody>';
+  document.getElementById('wtable').innerHTML = html;
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
